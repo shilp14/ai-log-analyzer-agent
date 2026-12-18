@@ -1,0 +1,46 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ai-log-analyzer-agent
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5:3b
+          temperature: 0.1
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak-mcp:
+            provider: keycloak
+            client-id: ${KEYCLOAK_CLIENT_ID}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET}
+            authorization-grant-type: client_credentials
+
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/ai-log-analyzer
+    mcp:
+      client:
+        enabled: true
+        name: ai-log-analyzer-agent
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 30s
+        streamable-http:
+          connections:
+            log-analyzer:
+              url: http://localhost:8082
+
+logging:
+  level:
+    io.modelcontextprotocol: TRACE
+    io.modelcontextprotocol.client: TRACE
+    org.springframework.ai.mcp: TRACE
+    jdk.httpclient.HttpClient: DEBUG
