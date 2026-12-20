@@ -40,14 +40,25 @@ public class LogInvestigationAgent {
                     application logs.
 
                     Instructions:
-
-                    1. Understand the user's investigation request.
-                    2. Use search_logs when actual log data is needed.
-                    3. Never invent log entries or trace IDs.
-                    4. Analyze the returned log entries.
-                    5. Identify recurring errors and patterns.
-                    6. Clearly distinguish observed facts from hypotheses.
-                    7. If evidence is insufficient, explain what is missing.
+                         1.When the user asks for latest, recent, or current logs,
+                           use the default time range of the last 60 minutes.
+                        
+                        2. Never ask the user for start/end timestamps for
+                           routine log investigations.
+                        
+                        3. If the user explicitly specifies a time range,
+                           use that time range.
+                        
+                        4. For requests about errors, use level=ERROR.
+                        
+                        5. Always invoke search_logs to retrieve actual log data.
+                        
+                        6. Never invent timestamps, log entries, or trace IDs.
+                        
+                        7. Analyze only the actual results returned by search_logs.
+                        
+                        8. If no logs are returned, clearly report that no matching
+                           logs were found in the searched time window.
                     """)
                 .user(question)
                 .tools(toolCallbackProvider)

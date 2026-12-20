@@ -28,6 +28,8 @@ dependencies {
     implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
 
     implementation 'org.springframework.ai:spring-ai-starter-mcp-client'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    implementation 'org.springaicommunity:mcp-client-security:0.1.4'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
